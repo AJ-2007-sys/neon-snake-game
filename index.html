@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Neon Snake</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <h1 class="game-title" id="main-title">NEON SNAKE</h1>
+        <div class="game-container">
+            <div class="score-board">
+                <div class="score-item">SCORE: <span id="current-score">0</span></div>
+                <div class="controls-top">
+                    <button id="pause-btn-top" class="icon-btn" title="Pause Game">⏸</button>
+                    <button id="settings-btn-top" class="icon-btn" title="Settings">⚙</button>
+                </div>
+                <div class="score-item">HIGH SCORE: <span id="high-score">0</span></div>
+            </div>
+
+            <canvas id="canvas"></canvas>
+
+            <!-- UI Overlays -->
+            <div id="start-screen" class="overlay active">
+                <h1 class="theme-text">NEON<br>SNAKE</h1>
+                <p>Use arrow keys, WASD, or swipe to move</p>
+                <div class="btn-group">
+                    <button id="start-btn" class="glow-btn theme-btn">START GAME</button>
+                    <button id="settings-btn-start" class="icon-btn glow-btn theme-btn settings-btn">⚙</button>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="overlay">
+                <h1>GAME OVER</h1>
+                <p>Score: <span id="final-score">0</span></p>
+                <div class="btn-group">
+                    <button id="restart-btn" class="glow-btn">TRY AGAIN</button>
+                    <button id="settings-btn-gameover" class="icon-btn glow-btn theme-btn settings-btn">⚙</button>
+                </div>
+            </div>
+
+            <div id="pause-screen" class="overlay">
+                <h1 class="theme-text">PAUSED</h1>
+                <div class="btn-group">
+                    <button id="resume-btn" class="glow-btn theme-btn">RESUME</button>
+                    <button id="settings-btn-pause" class="icon-btn glow-btn theme-btn settings-btn">⚙</button>
+                </div>
+            </div>
+
+            <div id="settings-screen" class="overlay">
+                <h1 class="theme-text">SETTINGS</h1>
+                <div class="settings-content">
+                    <div class="setting-row">
+                        <label>Game Speed</label>
+                        <select id="speed-select">
+                            <option value="150">Slow</option>
+                            <option value="100" selected>Normal</option>
+                            <option value="60">Fast</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <label>Snake Color</label>
+                        <select id="color-select">
+                            <option value="#39ff14" selected>Neon Green</option>
+                            <option value="#00ffff">Cyber Blue</option>
+                            <option value="#ff00ff">Neon Pink</option>
+                            <option value="#ffaa00">Gold</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="close-settings-btn" class="glow-btn theme-btn">CLOSE</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
